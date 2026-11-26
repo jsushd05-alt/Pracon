@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Pracon — Odia Unicode Converter</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="version" content="1.0" />
+	<meta name="description" content="Pracon — free online tool to convert legacy Odia fonts (Akruti, Sreelipi, GIST, Apranta, Sambad) into Unicode.">
+	<meta name="keywords" content="Odia Unicode Converter, Odia Font Converter, Oriya, Akruti, Sreelipi, GIST, Apranta, Sambad">
+
+	<link rel="icon" href="favicon.ico" sizes="any">
+	<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+	<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/css/bootstrap.min.css" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css" crossorigin="anonymous" />
+	<link href="jquery.ime/css/jquery.ime.css" rel="stylesheet" />
+
+	<style type="text/css">
+		:root {
+			--brand: #146e6e;
+			--brand-dark: #0f5555;
+			--accent: #ffaa3c;
+		}
+		body {
+			background: #f7f9f9;
+		}
+		.navbar-brand {
+			font-weight: 700;
+			color: var(--brand) !important;
+			letter-spacing: .5px;
+		}
+		.navbar-brand .accent {
+			color: var(--accent);
+		}
+		.tagline {
+			color: #5a6b6b;
+		}
+		.btn-brand {
+			background-color: var(--brand);
+			border-color: var(--brand);
+			color: #fff;
+		}
+		.btn-brand:hover {
+			background-color: var(--brand-dark);
+			border-color: var(--brand-dark);
+			color: #fff;
+		}
+		.converter-button {
+			padding: .5rem 0rem;
+			background-color: var(--brand);
+			border-color: var(--brand);
+		}
+		.converter-button:hover {
+			background-color: var(--brand-dark);
+			border-color: var(--brand-dark);
+		}
+		@media (max-width: 576px) {
+			.converter-button {
+				margin-bottom: 5px;
+			}
+		}
+		.clear-text {
+			display: none;
+		}
+		footer {
+			color: #8a9a9a;
+			font-size: .9rem;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="row mt-4">
+			<div class="text-center col-sm-12">
+				<h1 class="h2"><span class="navbar-brand h2">Pra<span class="accent">con</span></span></h1>
+				<p class="tagline mb-1">Odia Unicode Converter</p>
+				<p align="center" class="mb-2">
+					Convert Odia text typed in Akruti, Sreelipi, GIST, Apranta or Sambad fonts into standard Unicode — free, in your browser.
+				</p>
+			</div>
+		</div>
+
+		<div class="row mt-3">
+			<div class="col-lg">
+				<button class="btn btn-brand btn-lg col-sm-2 converter-button" id="akruti">Akruti</button>
+				<button class="btn btn-brand btn-lg col-sm-2 converter-button" id="sreelipi">Sreelipi</button>
+				<button class="btn btn-brand btn-lg col-sm-2 converter-button" id="gist">GIST</button>
+				<button class="btn btn-brand btn-lg col-sm-2 converter-button" id="apranta">Apranta</button>
+				<button class="btn btn-brand btn-lg col-sm-3 converter-button" id="sambad">Sambad</button>
+				<div class="col-sm-12 text-center mt-2">
+					<button type="button" class="btn btn-dark btn-sm col-sm-8 clear-text">Clear text</button>
+				</div>
+				<div class="form-group mt-2">
+					<textarea class="form-control" rows="15" id="input_text" placeholder="Paste your copied text here, then click one of the buttons above..."></textarea>
+				</div>
+			</div>
+			<div class="col-lg">
+				<button type="button" id="unicode_text_button" class="btn btn-brand btn-lg btn-block">Click to select all and copy</button>
+				<div class="col-sm-12 text-center mt-2">
+					<button type="button" class="btn btn-dark btn-sm col-sm-8 clear-text">Clear text</button>
+				</div>
+				<div class="form-group mt-2">
+					<textarea class="form-control" rows="15" id="unicode_text" placeholder="Unicode text will appear here"></textarea>
+				</div>
+			</div>
+		</div>
+
+		<div class="row mt-3 mb-4">
+			<div class="col-sm-12">
+				<p class="text-center">
+					<a class="btn btn-success btn-sm" data-toggle="collapse" href="#info" role="button" aria-expanded="false" aria-controls="info">
+						How to use?
+					</a>
+				</p>
+				<div class="collapse" id="info">
+					<div class="card card-body">
+						This tool converts legacy Odia ASCII/typewriter-style font encodings into Unicode. Five of the most common legacy encodings are supported.<br>
+						Copy the text from your source file and paste it into the left-hand box. Click the button matching the font it was typed in — if you're not sure which, try each one.<br>
+						Once converted, the Unicode text appears on the right. Use the button above the right-hand box to select and copy it all at once.<br>
+						To make a quick edit, or to type fresh Odia text, click the small keyboard icon next to the right-hand box and choose an input method.<br>
+						Use the "Clear text" button to reset a box after converting.
+					</div>
+				</div>
+				<footer class="text-center col-sm-12 mt-3">
+					Pracon — a free Odia font conversion tool.
+				</footer>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://code.jquery.com/jquery-3.6.4.min.js" crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.min.js" crossorigin="anonymous"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" crossorigin="anonymous"></script>
+	<script src="jquery.ime/libs/rangy/rangy-core.js"></script>
+	<script src="jquery.ime/src/jquery.ime.js"></script>
+	<script src="jquery.ime/src/jquery.ime.selector.js"></script>
+	<script src="jquery.ime/src/jquery.ime.preferences.js"></script>
+	<script src="jquery.ime/src/jquery.ime.inputmethods.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js" crossorigin="anonymous"></script>
+	<script src="script.js"></script>
+</body>
+</html>
